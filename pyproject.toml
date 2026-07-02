@@ -1,0 +1,12 @@
+[project]
+name = "contract-analyzer-agent"
+version = "0.1.0"
+description = "AI Agent for analyzing legal contracts and highlighting risks"
+dependencies = [
+    "langchain>=0.0.300",
+    "openai>=1.0.0",
+    "spacy>=3.7.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
