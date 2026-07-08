@@ -1,52 +1,19 @@
 # Contract Analyzer Agent MCP Server
 
-A professional-grade Model Context Protocol (MCP) server that analyzes contracts for target clauses and risk factors.
+An MCP Server that simulates parsing and analyzing legal contracts.
 
 ## Features
 
-- **Automated Analysis**: Finds mentions of specific clauses and flags potential risks (e.g., liability without limitation).
-- **Validation**: Strict schema validation using `zod`.
-- **Testing**: Includes `jest` tests.
-- **Code Quality**: Enforced via `eslint` and `prettier`.
+- Simulates scanning a contract for high-risk clauses (e.g., liability, auto-renewals).
+- Returns a mock risk assessment and flagged clauses.
 
 ## Tools
 
-### `analyze_contract`
-Analyze a contract text for specific clauses and risk factors.
+- `analyze_contract`: Provide `contractText` and `contractType` to simulate the analysis.
 
-**Arguments:**
-- `contractText` (string): The text content of the contract to analyze.
-- `targetClauses` (array of strings, optional): Specific clauses to look for (e.g., 'liability', 'termination'). Default is ["termination", "liability", "confidentiality"].
-
-## Usage with Claude Desktop
-
-Add this to your `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "contract-analyzer": {
-      "command": "node",
-      "args": [
-        "E:/Projects/nxm-project75-state/contract-analyzer-agent/index.js"
-      ]
-    }
-  }
-}
-```
-
-## Development
+## Installation
 
 ```bash
-# Install dependencies
 npm install
-
-# Run tests
-npm test
-
-# Run linter
-npm run lint
-
-# Format code
-npm run format
+npm start
 ```
