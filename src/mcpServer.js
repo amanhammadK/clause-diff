@@ -89,7 +89,7 @@ export class ContractAnalyzerServer {
                 throw new Error(`Unknown tool: ${request.params.name}`);
             } catch (error) {
                 if (error.name === "ZodError") {
-                    throw new Error(`Validation Error: ${error.message}`);
+                    throw new Error(`Validation Error: ${error.message}`, { cause: error });
                 }
                 throw error;
             }
