@@ -1,16 +1,21 @@
 {
     "name": "contract-analyzer-agent",
-    "version": "0.1.0",
-    "description": "Contract Analyzer Agent MCP Server",
+    "version": "2.0.0",
+    "description": "AI-powered contract analysis agent. Extracts clauses, assesses risk, and generates summaries from legal contracts using LLMs.",
     "main": "index.js",
     "type": "module",
     "scripts": {
+        "start": "node index.js",
         "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
         "lint": "eslint src/ index.js",
         "format": "prettier --write \"src/**/*.js\" \"*.js\""
     },
+    "keywords": ["contract-analysis", "legal-ai", "mcp", "clause-extraction", "risk-assessment"],
+    "license": "MIT",
     "dependencies": {
         "@modelcontextprotocol/sdk": "latest",
+        "openai": "^4.73.0",
+        "pdf-parse": "^1.1.1",
         "zod": "^3.23.8"
     },
     "devDependencies": {

@@ -1,0 +1,46 @@
+schema_version: "3.0"
+id: "nxm.agent.contract-analyzer"
+name: "Contract Analyzer Agent"
+version: "2.0.0"
+type: "agent"
+description: "AI-powered legal contract analysis. Extracts 15+ clause types, assesses risk scoring (1-10), flags missing clauses, and generates executive summaries with actionable recommendations. Supports NDA, MSA, SOW, Employment, Lease, and SLA contracts."
+
+marketplace:
+  enabled: true
+  pricing:
+    currency: "USDC"
+    amount: 29.00
+    model: "one-time"
+  tags:
+    - "legal"
+    - "contract-analysis"
+    - "risk-assessment"
+    - "ai-agent"
+  categories:
+    - "Legal"
+    - "Compliance"
+  min_reputation_tier: 1
+
+runtime:
+  language: "nodejs"
+  version: ">=20"
+  entrypoint: "node index.js"
+  port: 8080
+  docker:
+    file: "./Dockerfile"
+    target: "release"
+  resources:
+    cpu: "500m"
+    memory: "256Mi"
+
+dependencies:
+  external_apis:
+    - name: "openai-compatible"
+      description: "OpenAI API or any OpenAI-compatible endpoint (e.g. LiteLLM proxy)"
+      optional: false
+
+security:
+  vault_policies:
+    - "nxm-agent-base"
+  entitlements:
+    - "network:outbound"
