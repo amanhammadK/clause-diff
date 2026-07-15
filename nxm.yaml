@@ -1,42 +1,41 @@
 schema_version: "3.0"
-id: "nxm.agent.contract-analyzer"
+id: "nxm.mcp.contract-analyzer"
 name: "Contract Analyzer Agent"
 version: "2.0.0"
-type: "agent"
-description: "AI-powered legal contract analysis. Extracts 15+ clause types, assesses risk scoring (1-10), flags missing clauses, and generates executive summaries with actionable recommendations. Supports NDA, MSA, SOW, Employment, Lease, and SLA contracts."
+type: "mcp"
+description: "AI-powered legal contract analysis MCP server. Extracts 15+ clause types (Indemnification, Termination, Liability, Non-Compete, Data Protection, etc.), scores risk 1-10, flags missing clauses, generates executive summaries with actionable recommendations. Supports NDA, MSA, SOW, Employment, Lease, SLA contracts plus PDF analysis."
 
 marketplace:
   enabled: true
   pricing:
     currency: "USDC"
-    amount: 29.00
+    amount: 49.00
     model: "one-time"
   tags:
     - "legal"
     - "contract-analysis"
-    - "risk-assessment"
     - "ai-agent"
-  categories:
-    - "Legal"
-    - "Compliance"
+    - "mcp"
+    - "risk-assessment"
   min_reputation_tier: 1
 
 runtime:
-  language: "nodejs"
+  language: "node"
   version: ">=20"
   entrypoint: "node index.js"
-  port: 8080
+  port: 3100
   docker:
     file: "./Dockerfile"
-    target: "release"
   resources:
     cpu: "500m"
     memory: "256Mi"
 
 dependencies:
+  sdk:
+    name: "@nxm/sdk"
+    version: "^1.0.0"
   external_apis:
     - name: "openai-compatible"
-      description: "OpenAI API or any OpenAI-compatible endpoint (e.g. LiteLLM proxy)"
       optional: false
 
 security:
